@@ -53,6 +53,22 @@ stock_picker([9, 7, 5, 3, 1])                   # => nil     # no profitable tra
 
 ---
 
+### 4. Bubble Sort
+
+Sorts an array of integers in ascending order using the bubble sort algorithm.
+
+```ruby
+bubble_sort([4, 3, 78, 2, 0, 2])  # => [0, 2, 2, 3, 4, 78]
+bubble_sort([5, 4, 3, 2, 1])      # => [1, 2, 3, 4, 5]
+```
+
+**Behaviour:**
+- Repeatedly compares adjacent elements and swaps if left > right
+- Stops early when no swaps occur in a pass
+- Returns a new sorted array; does not mutate the input
+
+---
+
 ## Project Structure
 
 ```
@@ -60,18 +76,22 @@ odin_RubyCaesarCipher/
 ├── lib/
 │   ├── caesar_cipher.rb       # Caesar cipher implementation
 │   ├── substrings.rb          # Substrings implementation
-│   └── stock_picker.rb        # Stock picker implementation
+│   ├── stock_picker.rb        # Stock picker implementation
+│   └── bubble_sort.rb         # Bubble sort implementation
 ├── spec/
 │   ├── caesar_cipher_spec.rb  # Caesar cipher RSpec tests
 │   ├── substrings_spec.rb     # Substrings RSpec tests
-│   └── stock_picker_spec.rb   # Stock picker RSpec tests
+│   ├── stock_picker_spec.rb   # Stock picker RSpec tests
+│   └── bubble_sort_spec.rb    # Bubble sort RSpec tests
 ├── docs/
 │   ├── caesar_cipher_spec.md       # Caesar cipher specification
 │   ├── caesar_cipher_test_cases.md # Caesar cipher RSpec test cases
 │   ├── substrings_spec.md          # Substrings specification
 │   ├── substrings_test_cases.md    # Substrings RSpec test cases
 │   ├── stockpicker_spec.md         # Stock picker specification
-│   └── stockpicker_test_cases.md   # Stock picker RSpec test cases
+│   ├── stockpicker_test_cases.md   # Stock picker RSpec test cases
+│   ├── bubble_sort_spec.md         # Bubble sort specification
+│   └── bubble_sort_test_cases.md   # Bubble sort RSpec test cases
 ├── Gemfile
 └── .rspec
 ```
@@ -98,4 +118,5 @@ Run a single exercise:
 bundle exec rspec spec/caesar_cipher_spec.rb
 bundle exec rspec spec/substrings_spec.rb
 bundle exec rspec spec/stock_picker_spec.rb
+bundle exec rspec spec/bubble_sort_spec.rb
 ```
