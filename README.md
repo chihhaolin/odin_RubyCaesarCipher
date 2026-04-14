@@ -1,45 +1,64 @@
-# Caesar Cipher
+# Odin Ruby Exercises
 
-A Ruby implementation of the Caesar cipher — a classic substitution cipher that shifts each letter in a string by a fixed number of positions to the right.
+A collection of Ruby exercises from [The Odin Project](https://www.theodinproject.com/) curriculum, with RSpec test suites.
 
-## Example
+---
+
+## Exercises
+
+### 1. Caesar Cipher
+
+Shifts each letter in a string by a fixed number of positions to the right.
 
 ```ruby
-caesar_cipher("What a string!", 5)
-# => "Bmfy f xywnsl!"
+caesar_cipher("What a string!", 5)  # => "Bmfy f xywnsl!"
+caesar_cipher("xyz", 3)             # => "abc"
 ```
+
+**Behaviour:**
+- Wraps around from `z` back to `a` (and `Z` to `A`)
+- Preserves original case
+- Leaves non-letter characters unchanged
+- Handles shifts greater than 26 via modulo
+
+---
+
+### 2. Substrings
+
+Finds how many times each word in a dictionary appears as a substring in a given string.
+
+```ruby
+dictionary = ["below", "low", "down", "go"]
+substrings("below", dictionary)  # => { "below" => 1, "low" => 1 }
+```
+
+**Behaviour:**
+- Case insensitive matching
+- Counts all occurrences across the full string
+- Returns only substrings that appear at least once
+
+---
 
 ## Project Structure
 
 ```
 odin_RubyCaesarCipher/
 ├── lib/
-│   └── caesar_cipher.rb    # Core implementation
+│   ├── caesar_cipher.rb       # Caesar cipher implementation
+│   └── substrings.rb          # Substrings implementation
 ├── spec/
-│   └── caesar_cipher_spec.rb  # RSpec test suite
+│   ├── caesar_cipher_spec.rb  # Caesar cipher RSpec tests
+│   └── substrings_spec.rb     # Substrings RSpec tests
 ├── docs/
-│   ├── caesar_cipher_spec.md  # Project specification
-│   └── test_cases.md          # Test case definitions
+│   ├── caesar_cipher_spec.md       # Caesar cipher specification
+│   ├── caesar_cipher_test_cases.md # Caesar cipher RSpec test cases
+│   ├── substrings_spec.md          # Substrings specification
+│   └── substrings_test_cases.md    # Substrings RSpec test cases
 ├── Gemfile
 └── .rspec
 ```
 
-## Usage
-
-```ruby
-require_relative 'lib/caesar_cipher'
-
-caesar_cipher("Hello, World!", 13)  # => "Uryyb, Jbeyq!"
-caesar_cipher("xyz", 3)             # => "abc"
-```
-
-## Behaviour
-
-- Shifts letters to the right by the given number of positions
-- Wraps around from `z` back to `a` (and `Z` to `A`)
-- Preserves the original case of each letter
-- Leaves non-letter characters (spaces, digits, punctuation) unchanged
-- Handles shifts greater than 26 via modulo
+---
 
 ## Running Tests
 
@@ -49,35 +68,15 @@ Install dependencies:
 bundle install
 ```
 
-Run the test suite:
+Run all tests:
 
 ```bash
 bundle exec rspec
 ```
 
-Expected output:
+Run a single exercise:
 
+```bash
+bundle exec rspec spec/caesar_cipher_spec.rb
+bundle exec rspec spec/substrings_spec.rb
 ```
-caesar_cipher
-  basic shifting
-    shifts letters with mixed content (TC1)
-    preserves case when shifting (TC4)
-  wrap-around
-    wraps lowercase letters from z back to a (TC2)
-    wraps uppercase letters from Z back to A (TC3)
-  non-letter characters
-    leaves spaces, punctuation, and digits unchanged (TC5)
-    leaves a string of only non-letter characters unchanged (TC10)
-  edge cases for shift value
-    returns the original string when shift is 0 (TC6)
-    returns the original string when shift is 26 (TC7)
-    handles shift larger than 26 via modulo (TC8)
-  edge cases for input string
-    returns an empty string when input is empty (TC9)
-
-10 examples, 0 failures
-```
-
-## Source
-
-This project is part of [The Odin Project](https://www.theodinproject.com/) Ruby curriculum.

@@ -14,9 +14,10 @@ Run all tests:
 bundle exec rspec
 ```
 
-Run a single test file:
+Run a single spec file:
 ```bash
 bundle exec rspec spec/caesar_cipher_spec.rb
+bundle exec rspec spec/substrings_spec.rb
 ```
 
 Run a specific test by line number:
@@ -26,8 +27,14 @@ bundle exec rspec spec/caesar_cipher_spec.rb:10
 
 ## Architecture
 
-This is a single-function Ruby library with no external runtime dependencies.
+This repo contains independent Ruby exercise implementations from The Odin Project. Each exercise follows the same pattern:
 
-- `lib/caesar_cipher.rb` — defines the top-level method `caesar_cipher(str, shift)`. The implementation operates character-by-character using `String#ord` / `Integer#chr` and modulo arithmetic to handle wrap-around.
-- `spec/caesar_cipher_spec.rb` — RSpec tests organised into four `context` groups: basic shifting, wrap-around, non-letter characters, and edge cases.
-- `docs/test_cases.md` — human-readable test case definitions that map 1-to-1 with the spec examples (TC1–TC10).
+- `lib/<exercise>.rb` — defines a single top-level method, no classes
+- `spec/<exercise>_spec.rb` — RSpec tests grouped by `context` blocks
+- `docs/<exercise>_spec.md` — original project specification
+- `docs/<exercise>_test_cases.md` — RSpec-style test case definitions that map 1-to-1 with the spec examples
+
+### Exercises
+
+- **`caesar_cipher(str, shift)`** — shifts each letter right by `shift` positions using `String#ord` / `Integer#chr` and modulo arithmetic for wrap-around
+- **`substrings(string, dictionary)`** — uses `String#scan` to count occurrences of each dictionary word in the input string; case insensitive via `String#downcase`
