@@ -18,6 +18,7 @@ Run a single spec file:
 ```bash
 bundle exec rspec spec/caesar_cipher_spec.rb
 bundle exec rspec spec/substrings_spec.rb
+bundle exec rspec spec/stock_picker_spec.rb
 ```
 
 Run a specific test by line number:
@@ -38,3 +39,4 @@ This repo contains independent Ruby exercise implementations from The Odin Proje
 
 - **`caesar_cipher(str, shift)`** — shifts each letter right by `shift` positions using `String#ord` / `Integer#chr` and modulo arithmetic for wrap-around
 - **`substrings(string, dictionary)`** — uses `String#scan` to count occurrences of each dictionary word in the input string; case insensitive via `String#downcase`
+- **`stock_picker(prices)`** — finds the best `[buy_day, sell_day]` pair for maximum profit using a nested iteration over all valid buy/sell combinations; returns `nil` when no profitable trade exists

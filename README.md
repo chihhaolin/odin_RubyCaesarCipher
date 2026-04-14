@@ -37,6 +37,20 @@ substrings("below", dictionary)  # => { "below" => 1, "low" => 1 }
 - Counts all occurrences across the full string
 - Returns only substrings that appear at least once
 
+### 3. Stock Picker
+
+Finds the best days to buy and sell stock for maximum profit.
+
+```ruby
+stock_picker([17, 3, 6, 9, 15, 8, 6, 1, 10])  # => [1, 4]  # profit $12
+stock_picker([9, 7, 5, 3, 1])                   # => nil     # no profitable trade
+```
+
+**Behaviour:**
+- Returns a pair `[buy_day, sell_day]` that maximises profit
+- Must buy before selling (buy day index < sell day index)
+- Returns `nil` when no profitable trade exists (prices only fall)
+
 ---
 
 ## Project Structure
@@ -45,15 +59,19 @@ substrings("below", dictionary)  # => { "below" => 1, "low" => 1 }
 odin_RubyCaesarCipher/
 ├── lib/
 │   ├── caesar_cipher.rb       # Caesar cipher implementation
-│   └── substrings.rb          # Substrings implementation
+│   ├── substrings.rb          # Substrings implementation
+│   └── stock_picker.rb        # Stock picker implementation
 ├── spec/
 │   ├── caesar_cipher_spec.rb  # Caesar cipher RSpec tests
-│   └── substrings_spec.rb     # Substrings RSpec tests
+│   ├── substrings_spec.rb     # Substrings RSpec tests
+│   └── stock_picker_spec.rb   # Stock picker RSpec tests
 ├── docs/
 │   ├── caesar_cipher_spec.md       # Caesar cipher specification
 │   ├── caesar_cipher_test_cases.md # Caesar cipher RSpec test cases
 │   ├── substrings_spec.md          # Substrings specification
-│   └── substrings_test_cases.md    # Substrings RSpec test cases
+│   ├── substrings_test_cases.md    # Substrings RSpec test cases
+│   ├── stockpicker_spec.md         # Stock picker specification
+│   └── stockpicker_test_cases.md   # Stock picker RSpec test cases
 ├── Gemfile
 └── .rspec
 ```
@@ -79,4 +97,5 @@ Run a single exercise:
 ```bash
 bundle exec rspec spec/caesar_cipher_spec.rb
 bundle exec rspec spec/substrings_spec.rb
+bundle exec rspec spec/stock_picker_spec.rb
 ```
